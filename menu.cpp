@@ -5,29 +5,31 @@
 
 #include <iostream>
 
+using namespace std;
+
 void executarMenu() {
     Cidade cidade;
     int opcao = 0;
 
     do {
-        std::cout << "\n"
-                  << "====================================\n"
-                  << "          SISTEMA DE BIRIGUI\n"
-                  << "====================================\n"
-                  << "[1] - Registrar um problema\n"
-                  << "[2] - Ver os problemas da cidade\n"
-                  << "[3] - Identificacao dos problemas\n"
-                  << "[4] - Buscar por urgencia\n"
-                  << "[5] - Solucionar problemas\n"
-                  << "[6] - Ordenar por urgencia\n"
-                  << "[7] - Sair\n";
+        cout << "\n"
+             << "====================================\n"
+             << "          SISTEMA DE BIRIGUI\n"
+             << "====================================\n"
+             << "[1] - Registrar um problema\n"
+             << "[2] - Ver os problemas da cidade\n"
+             << "[3] - Identificacao dos problemas\n"
+             << "[4] - Buscar por urgencia\n"
+             << "[5] - Solucionar problemas\n"
+             << "[6] - Ordenar por urgencia\n"
+             << "[7] - Sair\n";
 
         if (!lerInteiro("Digite sua escolha: ", opcao)) {
-            std::cout << "\nEntrada encerrada. Saindo...\n";
+            cout << "\nEntrada encerrada. Saindo...\n";
             break;
         }
 
-        std::cout << "\n";
+        cout << "\n";
 
         switch (opcao) {
             case 1:
@@ -55,11 +57,11 @@ void executarMenu() {
                 break;
 
             case 7:
-                std::cout << "Sistema fechado. Volte sempre!\n";
+                cout << "Sistema fechado. Volte sempre!\n";
                 break;
 
             default:
-                std::cout << "Opcao invalida!\n";
+                cout << "Opcao invalida!\n";
                 break;
         }
 

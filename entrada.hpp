@@ -3,8 +3,10 @@
 
 #include <string>
 
-bool lerInteiro(const std::string& prompt, int& valor);
-bool lerLinha(const std::string& prompt, std::string& texto, bool permitirVazio = false);
+using namespace std;
+
+bool lerInteiro(const string& prompt, int& valor);
+bool lerLinha(const string& prompt, string& texto, bool permitirVazio = false);
 void pausar();
 
 #endif

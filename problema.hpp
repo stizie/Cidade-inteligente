@@ -5,6 +5,8 @@
 #include <string>
 #include <vector>
 
+using namespace std;
+
 enum class Urgencia {
     Normal = 1,
     Media = 2,
@@ -12,18 +14,18 @@ enum class Urgencia {
 };
 
 struct Problema {
-    std::string tipo;
+    string tipo;
     Urgencia urgencia = Urgencia::Normal;
-    std::string horario;
+    string horario;
 };
 
-using ListaProblemas = std::vector<Problema>;
+using ListaProblemas = vector<Problema>;
 
-std::string urgenciaParaTexto(Urgencia urgencia);
-bool parseUrgenciaTexto(const std::string& texto, Urgencia& saida);
+string urgenciaParaTexto(Urgencia urgencia);
+bool parseUrgenciaTexto(const string& texto, Urgencia& saida);
 
 bool adicionarProblema(ListaProblemas& problemas);
-bool removerProblema(ListaProblemas& problemas, std::size_t indice);
+bool removerProblema(ListaProblemas& problemas, size_t indice);
 void listarProblemas(const ListaProblemas& problemas);
 
 #endif

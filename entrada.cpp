@@ -5,15 +5,17 @@
 #include <limits>
 #include <string>
 
+using namespace std;
+
 namespace {
-std::string aparar(const std::string& s) {
-    std::size_t inicio = 0;
-    while (inicio < s.size() && std::isspace(static_cast<unsigned char>(s[inicio]))) {
+string aparar(const string& s) {
+    size_t inicio = 0;
+    while (inicio < s.size() && isspace(static_cast<unsigned char>(s[inicio]))) {
         ++inicio;
     }
 
-    std::size_t fim = s.size();
-    while (fim > inicio && std::isspace(static_cast<unsigned char>(s[fim - 1]))) {
+    size_t fim = s.size();
+    while (fim > inicio && isspace(static_cast<unsigned char>(s[fim - 1]))) {
         --fim;
     }
 
@@ -21,50 +23,50 @@ std::string aparar(const std::string& s) {
 }
 } // namespace
 
-bool lerInteiro(const std::string& prompt, int& valor) {
-    std::string linha;
+bool lerInteiro(const string& prompt, int& valor) {
+    string linha;
 
     while (true) {
-        std::cout << prompt;
-        if (!std::getline(std::cin, linha)) {
+        cout << prompt;
+        if (!getline(cin, linha)) {
             return false;
         }
 
         linha = aparar(linha);
         if (linha.empty()) {
-            std::cout << "Entrada invalida! Digite um numero inteiro.\n";
+            cout << "Entrada invalida! Digite um numero inteiro.\n";
             continue;
         }
 
         try {
-            std::size_t pos = 0;
-            long long parsed = std::stoll(linha, &pos);
+            size_t pos = 0;
+            long long parsed = stoll(linha, &pos);
             if (pos != linha.size() ||
-                parsed < std::numeric_limits<int>::min() ||
-                parsed > std::numeric_limits<int>::max()) {
-                std::cout << "Entrada invalida! Digite um numero inteiro.\n";
+                parsed < numeric_limits<int>::min() ||
+                parsed > numeric_limits<int>::max()) {
+                cout << "Entrada invalida! Digite um numero inteiro.\n";
                 continue;
             }
             valor = static_cast<int>(parsed);
             return true;
         } catch (...) {
-            std::cout << "Entrada invalida! Digite um numero inteiro.\n";
+            cout << "Entrada invalida! Digite um numero inteiro.\n";
         }
     }
 }
 
-bool lerLinha(const std::string& prompt, std::string& texto, bool permitirVazio) {
-    std::string linha;
+bool lerLinha(const string& prompt, string& texto, bool permitirVazio) {
+    string linha;
 
     while (true) {
-        std::cout << prompt;
-        if (!std::getline(std::cin, linha)) {
+        cout << prompt;
+        if (!getline(cin, linha)) {
             return false;
         }
 
         linha = aparar(linha);
         if (!permitirVazio && linha.empty()) {
-            std::cout << "Entrada invalida! O campo nao pode ficar vazio.\n";
+            cout << "Entrada invalida! O campo nao pode ficar vazio.\n";
             continue;
         }
 
@@ -74,7 +76,7 @@ bool lerLinha(const std::string& prompt, std::string& texto, bool permitirVazio)
 }
 
 void pausar() {
-    std::string dummy;
-    std::cout << "\nPressione ENTER para continuar...";
-    std::getline(std::cin, dummy);
+    string dummy;
+    cout << "\nPressione ENTER para continuar...";
+    getline(cin, dummy);
 }

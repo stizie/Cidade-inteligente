@@ -5,10 +5,12 @@
 
 #include <array>
 
+using namespace std;
+
 constexpr int TAM_CIDADE = 5;
 
 struct Cidade {
-    std::array<std::array<ListaProblemas, TAM_CIDADE>, TAM_CIDADE> pontos{};
+    array<array<ListaProblemas, TAM_CIDADE>, TAM_CIDADE> pontos{};
     int totalProblemas = 0;
 };
 

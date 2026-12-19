@@ -6,12 +6,14 @@
 #include <iostream>
 #include <string>
 
+using namespace std;
+
 namespace {
-std::string normalizarTexto(const std::string& s) {
-    std::string resultado;
+string normalizarTexto(const string& s) {
+    string resultado;
     resultado.reserve(s.size());
 
-    for (std::size_t i = 0; i < s.size(); ++i) {
+    for (size_t i = 0; i < s.size(); ++i) {
         unsigned char c = static_cast<unsigned char>(s[i]);
 
         // Trata acentos comuns em UTF-8 (é/É -> e, á/Á -> a)
@@ -35,7 +37,7 @@ std::string normalizarTexto(const std::string& s) {
         } else if (c == 0xE1 || c == 0xC1) {
             resultado.push_back('a');
         } else {
-            resultado.push_back(static_cast<char>(std::tolower(c)));
+            resultado.push_back(static_cast<char>(tolower(c)));
         }
     }
 
@@ -43,7 +45,7 @@ std::string normalizarTexto(const std::string& s) {
 }
 } // namespace
 
-std::string urgenciaParaTexto(Urgencia urgencia) {
+string urgenciaParaTexto(Urgencia urgencia) {
     switch (urgencia) {
         case Urgencia::Normal:
             return "Normal";
@@ -55,8 +57,8 @@ std::string urgenciaParaTexto(Urgencia urgencia) {
     return "Desconhecida";
 }
 
-bool parseUrgenciaTexto(const std::string& texto, Urgencia& saida) {
-    const std::string norm = normalizarTexto(texto);
+bool parseUrgenciaTexto(const string& texto, Urgencia& saida) {
+    const string norm = normalizarTexto(texto);
 
     if (norm == "1" || norm == "normal") {
         saida = Urgencia::Normal;
@@ -82,15 +84,15 @@ bool adicionarProblema(ListaProblemas& problemas) {
 
     int escolha = 0;
     do {
-        std::cout << "\nQual a urgencia do seu problema?\n"
-                  << "[1] - Normal\n"
-                  << "[2] - Media\n"
-                  << "[3] - Maxima\n";
+        cout << "\nQual a urgencia do seu problema?\n"
+             << "[1] - Normal\n"
+             << "[2] - Media\n"
+             << "[3] - Maxima\n";
         if (!lerInteiro("Escolha: ", escolha)) {
             return false;
         }
         if (escolha < 1 || escolha > 3) {
-            std::cout << "Opcao invalida!\n";
+            cout << "Opcao invalida!\n";
         }
     } while (escolha < 1 || escolha > 3);
 
@@ -100,28 +102,28 @@ bool adicionarProblema(ListaProblemas& problemas) {
         return false;
     }
 
-    problemas.push_back(std::move(novo));
+    problemas.push_back(move(novo));
     return true;
 }
 
-bool removerProblema(ListaProblemas& problemas, std::size_t indice) {
+bool removerProblema(ListaProblemas& problemas, size_t indice) {
     if (indice >= problemas.size()) {
         return false;
     }
 
-    problemas.erase(problemas.begin() + static_cast<std::ptrdiff_t>(indice));
+    problemas.erase(problemas.begin() + static_cast<ptrdiff_t>(indice));
     return true;
 }
 
 void listarProblemas(const ListaProblemas& problemas) {
     if (problemas.empty()) {
-        std::cout << "Nao temos problemas nesse ponto!\n";
+        cout << "Nao temos problemas nesse ponto!\n";
         return;
     }
 
-    for (std::size_t i = 0; i < problemas.size(); ++i) {
-        std::cout << "[" << (i + 1) << "] " << problemas[i].tipo
-                  << " - Urgencia: " << urgenciaParaTexto(problemas[i].urgencia)
-                  << " - Horario: " << problemas[i].horario << "\n";
+    for (size_t i = 0; i < problemas.size(); ++i) {
+        cout << "[" << (i + 1) << "] " << problemas[i].tipo
+             << " - Urgencia: " << urgenciaParaTexto(problemas[i].urgencia)
+             << " - Horario: " << problemas[i].horario << "\n";
     }
 }
