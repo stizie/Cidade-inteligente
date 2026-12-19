@@ -1,16 +1,18 @@
-CC = gcc
-CFLAGS = -Wall -Wextra -std=c11 -pedantic
+CXX = g++
+CXXFLAGS = -Wall -Wextra -Wpedantic -std=c++17
 
 TARGET = birigui
 
-SRC = main.c menu.c cidade.c problema.c
-OBJ = $(SRC:.c=.o)
+SRC = main.cpp menu.cpp cidade.cpp problema.cpp entrada.cpp
+OBJ = $(SRC:.cpp=.o)
 
 $(TARGET): $(OBJ)
-	$(CC) $(CFLAGS) -o $(TARGET) $(OBJ)
+	$(CXX) $(CXXFLAGS) -o $(TARGET) $(OBJ)
 
-%.o: %.c
-	$(CC) $(CFLAGS) -c $< -o $@
+%.o: %.cpp
+	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(OBJ) $(TARGET)
+	rm -f $(OBJ) $(TARGET) $(TARGET).exe
+
+.PHONY: clean

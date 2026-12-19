@@ -1,0 +1,14 @@
+# Executaveis e objetos compilados
+birigui
+birigui.exe
+*.exe
+*.o
+*.out
+
+# IDEs e builds
+.vscode/
+.vs/
+x64/
+Debug/
+Release/
+build/

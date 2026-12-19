@@ -1,6 +1,6 @@
-#include "menu.h"
+#include "menu.hpp"
 
-int main(void) {
+int main() {
     executarMenu();
     return 0;
 }
