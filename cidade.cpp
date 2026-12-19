@@ -1,5 +1,4 @@
 #include "cidade.hpp"
-
 #include "entrada.hpp"
 
 #include <algorithm>
