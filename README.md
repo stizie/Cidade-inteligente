@@ -1,6 +1,6 @@
 # Cidade Inteligente — Sistema de Birigui (C++)
 
-Aplicação de linha de comando desenvolvida em **C++17** para registro, consulta, busca, ordenação e solução de problemas urbanos em uma grade representando a cidade de Birigui (5x5).
+Aplicação de linha de comando desenvolvida em **C++** para registro, consulta, busca, ordenação e solução de problemas urbanos em uma grade representando a cidade de Birigui (5x5).
 
 ## Funcionalidades
 
